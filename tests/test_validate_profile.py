@@ -109,7 +109,7 @@ class EngineeringEvidenceTests(unittest.TestCase):
                 self.assertEqual(record["main_sha"], sha)
                 self.assertEqual(record["main_ci_head_sha"], sha)
                 self.assertEqual(record["main_ci"], f"https://github.com/REliasCheng/{repo}/actions/runs/{run_id}")
-                self.assertEqual(record["verified_on"], "2026-10-28")
+                self.assertEqual(record["verified_on"], "2026-12-24")
 
     def test_old_mcu_snapshot_cannot_masquerade_as_current(self):
         index = copy.deepcopy(self.index)
@@ -118,16 +118,12 @@ class EngineeringEvidenceTests(unittest.TestCase):
         record["main_ci"] = "https://github.com/REliasCheng/STC8-MCU-Learning/actions/runs/39197757174"
         self.assertTrue(any("Outdated MCU target snapshot" in x for x in validate_engineering_index(self.catalog, index)))
 
-    def test_mixed_snapshot_dates_and_category_counts(self):
-        dates = {r["repository"]: r["verified_on"] for r in self.index["records"]}
-        self.assertEqual({r: dates[r] for r in self.mcu}, {r: "2026-10-28" for r in self.mcu})
-        refreshed = {"Python-Host-Application-Lab", "Wireless-IoT-Embedded-Lab"}
-        self.assertEqual({r: dates[r] for r in refreshed}, {r: "2026-11-15" for r in refreshed})
-        self.assertTrue(all(dates[r] == "2026-10-27" for r in dates.keys() - self.mcu - refreshed))
+    def test_snapshot_dates_and_category_counts(self):
+        dates = {r["verified_on"] for r in self.index["records"]}
+        self.assertEqual(dates, {"2026-12-24"})
         self.assertEqual({g["id"]: len(g["projects"]) for g in self.catalog["categories"]},
                          {"featured": 3, "verified": 7, "mcu": 3, "foundations": 1})
-        readme = README.read_text(encoding="utf-8")
-        self.assertIn("other 9 non-MCU projects retain their **2026-10-27** snapshot", readme)
+        self.assertIn("**2026-12-24**", README.read_text(encoding="utf-8"))
 
     def test_mcu_deep_links_reject_escape_unknown_owner_and_repository(self):
         index = copy.deepcopy(self.index)

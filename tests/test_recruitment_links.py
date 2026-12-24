@@ -18,6 +18,9 @@ INDEX = {record["repository"]: record for record in json.loads(
 )["records"]}
 
 
+INTEGRATIONS = json.loads((ROOT / "data/integration-runs.json").read_text(encoding="utf-8"))
+
+
 class RecruitmentLinksTest(unittest.TestCase):
     def test_links_are_local_or_commit_bound_to_known_repositories(self):
         for document in DOCS:
@@ -43,10 +46,17 @@ class RecruitmentLinksTest(unittest.TestCase):
                         self.assertNotIn("..", parts[4:])
                     else:
                         self.assertEqual(parts[2:4], ["actions", "runs"])
-                        self.assertEqual(
-                            raw, record["main_ci"],
-                            "CI links must identify the audited main run",
-                        )
+                        self.assertIn(raw, (record["main_ci"], INTEGRATIONS.get(parts[1])))
+
+    def test_integration_reruns_supplement_the_main_push_links(self):
+        review = DOCS[0].read_text(encoding="utf-8")
+        self.assertEqual(set(INTEGRATIONS), {"Wireless-IoT-Embedded-Lab", "ARM-Linux-Embedded-Lab"})
+        for repo, record in INDEX.items():
+            if record["main_ci"]:
+                self.assertIn(f"({record['main_ci']})", review)
+            if repo in INTEGRATIONS:
+                self.assertNotEqual(INTEGRATIONS[repo], record["main_ci"])
+                self.assertIn(f"({INTEGRATIONS[repo]})", review)
 
     def test_review_inventory_and_interview_scope(self):
         review = DOCS[0].read_text(encoding="utf-8")

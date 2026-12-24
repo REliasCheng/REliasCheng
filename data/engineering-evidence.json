@@ -20,7 +20,7 @@
         "device flash update",
         "signatures or A/B rollback"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "ARM-Cortex-M-Development-Lab",
@@ -39,7 +39,7 @@
         "Cortex-M target build",
         "hardware interrupt timing"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "FreeRTOS-Embedded-Lab",
@@ -58,17 +58,17 @@
         "Cortex-M target runtime",
         "board scheduling and physical ISR"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "LVGL-Embedded-GUI-Lab",
       "display_name": "LVGL Host Dashboard",
       "implementation_class": "Host GUI runtime",
-      "verification_scope": "Official LVGL v9.6.0 drives real widgets, SDL2 window and headless framebuffer tests.",
-      "main_sha": "1bc8ab0af33b78ebc00264df885913b39802cb6d",
-      "pr": "https://github.com/REliasCheng/LVGL-Embedded-GUI-Lab/pull/1",
-      "main_ci": "https://github.com/REliasCheng/LVGL-Embedded-GUI-Lab/actions/runs/40327059878",
-      "main_ci_head_sha": "1bc8ab0af33b78ebc00264df885913b39802cb6d",
+      "verification_scope": "LVGL v9.6.0 with a build-local allocation adapter. SDL2, headless rendering and 311 single-failure creation and retry cases on host.",
+      "main_sha": "9f25f939215fe4875e4dbf9a2641c957155ed55d",
+      "pr": "https://github.com/REliasCheng/LVGL-Embedded-GUI-Lab/pull/3",
+      "main_ci": "https://github.com/REliasCheng/LVGL-Embedded-GUI-Lab/actions/runs/51535790397",
+      "main_ci_head_sha": "9f25f939215fe4875e4dbf9a2641c957155ed55d",
       "main_ci_conclusion": "success",
       "source": "app/dashboard_ui.c",
       "tests": "tests/dashboard_headless.c",
@@ -77,7 +77,7 @@
         "ST7789 or CST816T hardware",
         "MCU or FreeRTOS target integration"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "Wireless-IoT-Embedded-Lab",
@@ -97,7 +97,7 @@
         "device Wi-Fi",
         "Aliyun or TLS"
       ],
-      "verified_on": "2026-11-15"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "ARM-Linux-Embedded-Lab",
@@ -117,7 +117,7 @@
         "Device Tree verification",
         "kernel module load"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "Embodied-Robotics-Arm-Lab",
@@ -137,17 +137,17 @@
         "real motor bus or physical E-stop",
         "autonomous policy"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "Python-Host-Application-Lab",
       "display_name": "Python Host Application",
       "implementation_class": "Host software implementation",
-      "verification_scope": "PyQt5 serial host application with testable core, mock backend and embedded NUL command rejection.",
-      "main_sha": "c55f74115b6008effb7ff4375e8aec0aa0f1f2f6",
-      "pr": "https://github.com/REliasCheng/Python-Host-Application-Lab/pull/13",
-      "main_ci": "https://github.com/REliasCheng/Python-Host-Application-Lab/actions/runs/43342263004",
-      "main_ci_head_sha": "c55f74115b6008effb7ff4375e8aec0aa0f1f2f6",
+      "verification_scope": "PyQt5 serial host with an offscreen GUI, mock backend and tests for embedded NUL rejection, short writes, idle reads and error state retention.",
+      "main_sha": "48383cca434d462157d9e7763d57ec37029fb8b9",
+      "pr": "https://github.com/REliasCheng/Python-Host-Application-Lab/pull/14",
+      "main_ci": "https://github.com/REliasCheng/Python-Host-Application-Lab/actions/runs/51537014182",
+      "main_ci_head_sha": "48383cca434d462157d9e7763d57ec37029fb8b9",
       "main_ci_conclusion": "success",
       "source": "src/host_app/core/application.py",
       "tests": "tests/test_command.py",
@@ -155,17 +155,17 @@
       "unverified": [
         "real-device protocol or response validation"
       ],
-      "verified_on": "2026-11-15"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "Embedded-C-Cpp-Learning",
       "display_name": "Embedded C/C++ Core",
       "implementation_class": "Host software implementation",
       "verification_scope": "Portable command, ring-buffer and task-state components with host tests.",
-      "main_sha": "a80a44950bdeb525dbad2b7eb3bc22d8012f5d7f",
-      "pr": "https://github.com/REliasCheng/Embedded-C-Cpp-Learning/pull/9",
-      "main_ci": "https://github.com/REliasCheng/Embedded-C-Cpp-Learning/actions/runs/39929657668",
-      "main_ci_head_sha": "a80a44950bdeb525dbad2b7eb3bc22d8012f5d7f",
+      "main_sha": "35d84677d86467fa4cbdda2345d6e2f7274940c6",
+      "pr": "https://github.com/REliasCheng/Embedded-C-Cpp-Learning/pull/10",
+      "main_ci": "https://github.com/REliasCheng/Embedded-C-Cpp-Learning/actions/runs/44434257539",
+      "main_ci_head_sha": "35d84677d86467fa4cbdda2345d6e2f7274940c6",
       "main_ci_conclusion": "success",
       "source": "projects/06_综合软件实践/嵌入式命令处理框架/practice/src/command.c",
       "tests": "projects/06_综合软件实践/嵌入式命令处理框架/tests/test_command_framework.c",
@@ -173,17 +173,17 @@
       "unverified": [
         "MCU target build or hardware"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "C51-Board-Lab",
       "display_name": "C51 Board Resource Planner",
       "implementation_class": "Host software implementation",
-      "verification_scope": "Static 8051 resource mapping and conflict detection with host tests.",
-      "main_sha": "540ec7a9d95cd13a126c27925aa45624928bd418",
-      "pr": "https://github.com/REliasCheng/C51-Board-Lab/pull/5",
-      "main_ci": "https://github.com/REliasCheng/C51-Board-Lab/actions/runs/40161077628",
-      "main_ci_head_sha": "540ec7a9d95cd13a126c27925aa45624928bd418",
+      "verification_scope": "Static 8051 resource mapping and conflict detection with host tests for planner state and CLI exit status.",
+      "main_sha": "87a3345963238305c6ebc2d11ee79436aba818f0",
+      "pr": "https://github.com/REliasCheng/C51-Board-Lab/pull/6",
+      "main_ci": "https://github.com/REliasCheng/C51-Board-Lab/actions/runs/51528303428",
+      "main_ci_head_sha": "87a3345963238305c6ebc2d11ee79436aba818f0",
       "main_ci_conclusion": "success",
       "source": "projects/06_综合应用/board-resource-planner/practice/src/board_resources.c",
       "tests": "projects/06_综合应用/board-resource-planner/tests/test_board_resources.c",
@@ -191,7 +191,7 @@
       "unverified": [
         "board wiring or runtime"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "STC8-MCU-Learning",
@@ -199,7 +199,7 @@
       "implementation_class": "SDCC MCS-51 target firmware foundation",
       "verification_scope": "Original STC8 UART1 adapter and C89 RX core compiled and linked with SDCC, vector and Intel HEX checked; two fresh builds match. Host tests passed; target instructions not simulated.",
       "main_sha": "c517009a25e3560074f76a20274dc04956c1cdf2",
-      "pr": "https://github.com/REliasCheng/STC8-MCU-Learning/pull/5",
+      "pr": "https://github.com/REliasCheng/STC8-MCU-Learning/pull/6",
       "main_ci": "https://github.com/REliasCheng/STC8-MCU-Learning/actions/runs/40626106552",
       "main_ci_head_sha": "c517009a25e3560074f76a20274dc04956c1cdf2",
       "main_ci_conclusion": "success",
@@ -212,7 +212,7 @@
         "actual board clock and UART timing",
         "firmware flash and board runtime"
       ],
-      "verified_on": "2026-10-28"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "stc89c52-learning",
@@ -232,17 +232,17 @@
         "RTC, temperature, OLED and EEPROM hardware",
         "firmware flash and board runtime"
       ],
-      "verified_on": "2026-10-28"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "BlueBridgeCup-MCU",
       "display_name": "CT107D Peripheral Policies",
       "implementation_class": "IAP15 target policy with C52 instruction simulation",
-      "verification_scope": "Original peripheral_policy.c linked and called in an IAP15-constrained SDCC image; Intel HEX and clean rebuild checked; generic C52 simulation verified synthetic key and conflict diagnostics.",
-      "main_sha": "92949b881c148efb8bf1dc4060e9a1ab65f65ff3",
-      "pr": "https://github.com/REliasCheng/BlueBridgeCup-MCU/pull/7",
-      "main_ci": "https://github.com/REliasCheng/BlueBridgeCup-MCU/actions/runs/40681394203",
-      "main_ci_head_sha": "92949b881c148efb8bf1dc4060e9a1ab65f65ff3",
+      "verification_scope": "Original peripheral_policy.c linked and called in an IAP15-constrained SDCC image; Intel HEX and clean rebuild checked; generic C52 simulation verified synthetic key and conflict diagnostics. Host tests exercise IIC NACK handling and DS18B20 delay calls.",
+      "main_sha": "1b2ad0634c7d7abb64970b49a6e40212ef498559",
+      "pr": "https://github.com/REliasCheng/BlueBridgeCup-MCU/pull/8",
+      "main_ci": "https://github.com/REliasCheng/BlueBridgeCup-MCU/actions/runs/43686944976",
+      "main_ci_head_sha": "1b2ad0634c7d7abb64970b49a6e40212ef498559",
       "main_ci_conclusion": "success",
       "source": "practice/peripheral-driver-corrections/peripheral_policy.c",
       "tests": "practice/peripheral-driver-corrections/tests/test_peripheral_policy.c",
@@ -252,15 +252,15 @@
         "on-chip debugger startup and peripheral timing",
         "firmware flash and CT107D board runtime"
       ],
-      "verified_on": "2026-10-28"
+      "verified_on": "2026-12-24"
     },
     {
       "repository": "Embedded-Systems-Foundations",
       "display_name": "Embedded Systems Foundations",
       "implementation_class": "Documentation / foundations",
       "verification_scope": "Electronics, logic, CPU, MCU and PCB knowledge navigation; no executable firmware.",
-      "main_sha": "4e38ef78b3c3368e93a441417f7aeda07de834fd",
-      "pr": null,
+      "main_sha": "96b84bf6b8f7372f4e5c37ca63f60c04587d94ff",
+      "pr": "https://github.com/REliasCheng/Embedded-Systems-Foundations/pull/1",
       "main_ci": null,
       "main_ci_head_sha": null,
       "main_ci_conclusion": "not_applicable",
@@ -270,7 +270,7 @@
       "unverified": [
         "firmware build or runtime"
       ],
-      "verified_on": "2026-10-27"
+      "verified_on": "2026-12-24"
     }
   ]
 }

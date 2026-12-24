@@ -31,7 +31,7 @@ VERIFIED_REPOSITORIES = {
 MCU_TARGET_SNAPSHOT = {
     "STC8-MCU-Learning": ("c517009a25e3560074f76a20274dc04956c1cdf2", 40626106552),
     "stc89c52-learning": ("e1350c5d253ab1e786ba9f18f2e442f183a84c1b", 40628442826),
-    "BlueBridgeCup-MCU": ("92949b881c148efb8bf1dc4060e9a1ab65f65ff3", 40681394203),
+    "BlueBridgeCup-MCU": ("1b2ad0634c7d7abb64970b49a6e40212ef498559", 43686944976),
 }
 MD_LINK = re.compile(r"\[[^]]+\]\(([^)]+)\)")
 HTML_ASSET = re.compile(r'(?:src|srcset)="([^"]+)"')
@@ -116,7 +116,9 @@ def validate_engineering_index(catalog: dict, index: dict) -> list[str]:
             errors.append(f"Missing verification boundary: {repo}")
         root = f"https://github.com/REliasCheng/{repo}"
         if repo == "Embedded-Systems-Foundations":
-            if any(record[k] is not None for k in ("pr", "main_ci", "main_ci_head_sha", "source", "tests")) or record["main_ci_conclusion"] != "not_applicable" or record["documentation"] != "README.md":
+            if not isinstance(record["pr"], str) or not re.fullmatch(re.escape(root) + r"/pull/[1-9][0-9]*", record["pr"]):
+                errors.append("Missing documentation review PR")
+            if any(record[k] is not None for k in ("main_ci", "main_ci_head_sha", "source", "tests")) or record["main_ci_conclusion"] != "not_applicable" or record["documentation"] != "README.md":
                 errors.append("Foundations must remain documentation-only without invented CI")
         else:
             if (not isinstance(record["pr"], str)
